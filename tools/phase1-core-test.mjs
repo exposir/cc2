@@ -1,14 +1,14 @@
 /**
 - [INPUT]: 依赖 Phase 1 core/orchestrator 能力与临时工作区样本文件
 - [OUTPUT]: 对外提供 MVP 闭环核心路径自测与 sessions 审计记录
-- [POS]: scripts 模块的 Phase 1 核心测试入口，供 npm run test:core 调用
+- [POS]: tools 模块的 Phase 1 核心测试入口，供 npm run test:core 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { runMvpWorkflow } from '../core/orchestrator.mjs';
+import { runMvpWorkflow } from '../src/core/orchestrator.mjs';
 
 function assert(condition, message) {
   if (!condition) {

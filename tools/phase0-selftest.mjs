@@ -1,7 +1,7 @@
 /**
 - [INPUT]: 依赖 phase0-baseline 脚本与临时生成的 NDJSON 样本
 - [OUTPUT]: 对外提供 Phase 0 基线脚本的最小端到端冒烟验证
-- [POS]: scripts 模块的 test 入口，供 npm run test 调用
+- [POS]: tools 模块的 test 入口，供 npm run test 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 

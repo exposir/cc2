@@ -1,15 +1,15 @@
 /**
 - [INPUT]: 依赖 Phase 1 Orchestrator 审批门禁与绕过尝试场景
 - [OUTPUT]: 对外提供审批绕过阻断验证与审计记录
-- [POS]: scripts 模块的 Phase 1 门禁端到端测试入口，供 npm run e2e:approval-gate 调用
+- [POS]: tools 模块的 Phase 1 门禁端到端测试入口，供 npm run e2e:approval-gate 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { runMvpWorkflow } from '../core/orchestrator.mjs';
-import { BLOCKER_CODES } from '../core/constants.mjs';
+import { runMvpWorkflow } from '../src/core/orchestrator.mjs';
+import { BLOCKER_CODES } from '../src/core/constants.mjs';
 
 function assert(condition, message) {
   if (!condition) {

@@ -1,7 +1,7 @@
 /**
 - [INPUT]: 依赖 Phase 1 sessions 审计数据与可选 P0 基线报告
 - [OUTPUT]: 对外提供 P1 四份交接产物（验证报告/门禁审计/失败分布/补丁映射）
-- [POS]: scripts 模块的 Phase 1 报告入口，供 npm run report:phase1 调用
+- [POS]: tools 模块的 Phase 1 报告入口，供 npm run report:phase1 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 

@@ -5,51 +5,38 @@
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 
-# Heptabase Learn - AI 协作规则（OpenAI 通用 Agent）
+# Claude Code 2.0 - AI 协作规则（OpenAI 通用 Agent）
 
-> 本文件定义了 OpenAI Codex、ChatGPT 等通用 AI Agent 在本项目 Heptabase Learn 中的协作规则与认知架构。
+> 本文件定义了 OpenAI Codex、ChatGPT 等通用 AI Agent 在本项目 cc2 中的协作规则与认知架构。
 
 ## 项目定位
 
-Heptabase Learn - 个人前端与大模型知识库
+cc2 - 面向代码任务的微智能体编排与验证工程
 
-> "积累知识的方式决定了你思考的深度。"
+> "让需求到可验证变更的闭环，稳定、可追溯、可回放。"
 
 ### 核心特性与协作方式
 
-- 核心特性：可视化知识图谱(Heptabase) / Markdown 文本记录 / Git 版本管理 / 前端技术演进 / AI 技术探索 / 每日学习积累
+- 核心特性：多智能体执行链路（Router/Architect/Coder/QA）/ CLI 交互入口 / 阶段化验证脚本 / 会话回放与审计产物 / Git 版本管理
 - 协作方式：采用 GEB 分形文档系统，通过 L1/L2/L3 三层文档结构维护知识体系的一致性
-- 法则：极简·深度·关联·持续演进
+- 法则：可执行·可验证·可回滚·可追溯
 
 ## 项目地图
 
 ### 目录
 
-- `前端开发的历史与哲学/` - 前端技术演进的深度思考与历史脉络
-- `RDK/` - 企业级渲染引擎深度剖析专题（Layout-Box）
-- `AI编程技巧/` - AI 时代的软件工程协作方法与实战手册
-- `提示词/` - 高质量 AI 协作指令与产品构建框架库
-- `股票/` - 资产本质、散户心理与 A 股特种作战报告
-- `新闻/` - 全球重要新闻深度分析存档
-- `hacknews/` - Hacker News 每日热点与深度分析存档
-- `故乡/` - 地理历史与民族脉络的地方研究专题
-- `SKILL/` - 项目内技能协议与执行范式文档
-- `public/` - VitePress 静态资源与站点公共素材
+- `bin/` - CLI 可执行包装入口，转发到 `src/cli/cc2.mjs`
+- `src/` - 项目源码目录（`src/cli` CLI 命令解析，`src/core` 执行内核）
+- `tools/` - Phase0-Phase3 验证与报告脚本，驱动门禁检查并生成评估结果
+- `artifacts/` - 各阶段产物（日志、报告、session、changes），用于追踪、审计与复盘
+- `docs/` - 项目阶段文档、架构设计与里程碑说明
 - `env/` - 本地环境变量目录（如 DeepSeek API Key），仅本地使用不入库
-- `更新日志/` - 项目依赖、工具及核心组件的版本更新记录
-- `算法概念/` - 核心算法概念与复杂度分析详解
-- `算法题/` - 常见算法与数据结构面试题归档（LeetCode）
-- `编程题/` - 前端实战编程题、系统设计与手写实现专题
-- `TIL/` - 每日新知碎片与学习记录（Today I Learned）
-- `产品研发/` - 新产品构思与研发记录
 
 ### 配置
 
-- `CLAUDE.md` - L1 项目宪法·协作规则·认知架构·GEB 分形文档协议
+- `package.json` - Node 工程入口（`bin` 映射、npm scripts、运行时约束）
 - `AGENTS.md / CLAUDE.md / GEMINI.md` - 根目录多 Agent 入口镜像（语义保持一致）
-- `package.json` - VitePress 静态站点构建配置
 - `.gitignore` - Git 忽略规则
-- `index.md` - VitePress 站点首页与导航入口
 
 ## 术语
 

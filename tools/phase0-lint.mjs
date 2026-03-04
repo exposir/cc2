@@ -1,7 +1,7 @@
 /**
-- [INPUT]: 依赖项目根目录下 scripts/core/bin 目录的 Node ESM 文件
-- [OUTPUT]: 对外提供 scripts/core 模块的统一语法检查能力
-- [POS]: scripts 模块的 lint 入口，供 npm run lint 调用
+- [INPUT]: 依赖项目根目录下 scripts、src（core/cli）与 bin 目录的 Node ESM 文件
+- [OUTPUT]: 对外提供 tools 与 src 模块的统一语法检查能力
+- [POS]: tools 模块的 lint 入口，供 npm run lint 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 
@@ -9,11 +9,12 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SCRIPTS_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname));
-const PROJECT_ROOT = path.resolve(SCRIPTS_DIR, '..');
+const TOOLS_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname));
+const PROJECT_ROOT = path.resolve(TOOLS_DIR, '..');
 const CHECK_DIRS = [
-  path.join(PROJECT_ROOT, 'scripts'),
-  path.join(PROJECT_ROOT, 'core'),
+  path.join(PROJECT_ROOT, 'tools'),
+  path.join(PROJECT_ROOT, 'src/core'),
+  path.join(PROJECT_ROOT, 'src/cli'),
   path.join(PROJECT_ROOT, 'bin'),
 ];
 
@@ -41,7 +42,7 @@ function main() {
     .flatMap((dir) => listMjsFilesRecursive(dir));
 
   if (files.length === 0) {
-    console.log('No .mjs scripts found.');
+    console.log('No .mjs files found.');
     return;
   }
 

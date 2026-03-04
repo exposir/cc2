@@ -1,14 +1,14 @@
 /**
 - [INPUT]: 依赖外部 JSON 请求文件、本地 env 文件、core/orchestrator 工作流与可选 DeepSeek 提供商
 - [OUTPUT]: 对外提供真实请求执行入口、会话落盘与 sessions 审计追加
-- [POS]: scripts 模块的 Phase 1/2 真实任务入口，供 npm run phase1:run 调用
+- [POS]: tools 模块的 Phase 1/2 真实任务入口，供 npm run phase1:run 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { runWorkflowWithAutoFix } from '../core/orchestrator.mjs';
-import { generateChangesWithDeepSeek } from '../core/deepseek-provider.mjs';
+import { runWorkflowWithAutoFix } from '../src/core/orchestrator.mjs';
+import { generateChangesWithDeepSeek } from '../src/core/deepseek-provider.mjs';
 
 function parseArgs(argv) {
   const args = {

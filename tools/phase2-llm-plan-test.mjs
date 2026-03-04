@@ -1,15 +1,15 @@
 /**
 - [INPUT]: 依赖 Architect 的 LLM 计划生成能力与结构化输出约束
 - [OUTPUT]: 对外提供 LLM plan/changes 生成链路测试并记录 P2 会话样本
-- [POS]: scripts 模块的 Phase 2 LLM 计划测试入口，供 npm run test:llm-plan 调用
+- [POS]: tools 模块的 Phase 2 LLM 计划测试入口，供 npm run test:llm-plan 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { generatePlanWithLlm } from '../core/architect.mjs';
-import { runMvpWorkflow } from '../core/orchestrator.mjs';
+import { generatePlanWithLlm } from '../src/core/architect.mjs';
+import { runMvpWorkflow } from '../src/core/orchestrator.mjs';
 import { appendP2Record, sessionToP2Record } from './phase2-session-utils.mjs';
 
 function assert(condition, message) {

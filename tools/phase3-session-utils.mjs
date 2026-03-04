@@ -1,7 +1,7 @@
 /**
 - [INPUT]: 依赖 Phase 3 会话执行结果与附加质量字段
 - [OUTPUT]: 对外提供 artifacts/p3/sessions.ndjson 的统一落盘工具
-- [POS]: scripts 模块的 Phase 3 公共工具，供测试与报告脚本复用
+- [POS]: tools 模块的 Phase 3 公共工具，供测试与报告脚本复用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 

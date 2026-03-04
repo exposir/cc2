@@ -1,15 +1,15 @@
 /**
 - [INPUT]: 依赖自然语言到 changes[] 的结构化生成与澄清分支
 - [OUTPUT]: 对外提供 NL->changes 正常路径与澄清路径测试并记录 P2 样本
-- [POS]: scripts 模块的 Phase 2 自然语言解析测试入口，供 npm run test:nl-changes 调用
+- [POS]: tools 模块的 Phase 2 自然语言解析测试入口，供 npm run test:nl-changes 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { runMvpWorkflow } from '../core/orchestrator.mjs';
-import { BLOCKER_CODES } from '../core/constants.mjs';
+import { runMvpWorkflow } from '../src/core/orchestrator.mjs';
+import { BLOCKER_CODES } from '../src/core/constants.mjs';
 import { appendP2Record, sessionToP2Record } from './phase2-session-utils.mjs';
 
 function assert(condition, message) {

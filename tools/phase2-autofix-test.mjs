@@ -1,14 +1,14 @@
 /**
 - [INPUT]: 依赖 Orchestrator 自动修复闭环与 LLM 重试回调
 - [OUTPUT]: 对外提供 QA 失败后自动修复重试路径测试并记录 P2 样本
-- [POS]: scripts 模块的 Phase 2 自动修复测试入口，供 npm run test:autofix 调用
+- [POS]: tools 模块的 Phase 2 自动修复测试入口，供 npm run test:autofix 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { runWorkflowWithAutoFix } from '../core/orchestrator.mjs';
+import { runWorkflowWithAutoFix } from '../src/core/orchestrator.mjs';
 import { appendP2Record, sessionToP2Record } from './phase2-session-utils.mjs';
 
 function assert(condition, message) {

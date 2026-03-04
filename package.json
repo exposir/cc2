@@ -1,0 +1,36 @@
+{
+  "name": "cc2",
+  "version": "0.1.0",
+  "description": "Claude Code 2.0 workflow orchestrator and verification toolkit",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "cc2": "bin/cc2.mjs"
+  },
+  "scripts": {
+    "cc2": "node bin/cc2.mjs",
+    "lint": "node tools/phase0-lint.mjs",
+    "smoke": "node tools/phase3-cli-smoke.mjs",
+    "check": "npm run lint && npm run smoke",
+    "phase0:baseline": "node tools/phase0-baseline.mjs",
+    "phase0:selftest": "node tools/phase0-selftest.mjs",
+    "phase1:core": "node tools/phase1-core-test.mjs",
+    "phase1:gate": "node tools/phase1-approval-gate-e2e.mjs",
+    "phase1:run": "node tools/phase1-run-request.mjs",
+    "report:phase1": "node tools/phase1-report.mjs",
+    "phase2:ast": "node tools/phase2-ast-patch-test.mjs",
+    "phase2:autofix": "node tools/phase2-autofix-test.mjs",
+    "phase2:llm-plan": "node tools/phase2-llm-plan-test.mjs",
+    "phase2:memory": "node tools/phase2-memory-test.mjs",
+    "phase2:nl-changes": "node tools/phase2-nl-changes-test.mjs",
+    "phase2:rollback": "node tools/phase2-rollback-test.mjs",
+    "report:phase2": "node tools/phase2-report.mjs",
+    "phase3:dialogue": "node tools/phase3-dialogue-session-test.mjs",
+    "phase3:replay": "node tools/phase3-replay-test.mjs",
+    "phase3:conflict": "node tools/phase3-conflict-test.mjs",
+    "report:phase3": "node tools/phase3-report.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

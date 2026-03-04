@@ -1,14 +1,14 @@
 /**
 - [INPUT]: 依赖 Phase 2 replace_ast_node 能力与临时样本工程
 - [OUTPUT]: 对外提供 AST 改写主路径验证并记录 P2 会话样本
-- [POS]: scripts 模块的 Phase 2 AST 测试入口，供 npm run test:ast-patch 调用
+- [POS]: tools 模块的 Phase 2 AST 测试入口，供 npm run test:ast-patch 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { runMvpWorkflow } from '../core/orchestrator.mjs';
+import { runMvpWorkflow } from '../src/core/orchestrator.mjs';
 import { appendP2Record, sessionToP2Record } from './phase2-session-utils.mjs';
 
 function assert(condition, message) {

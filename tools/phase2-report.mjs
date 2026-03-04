@@ -1,7 +1,7 @@
 /**
 - [INPUT]: 依赖 Phase 2 sessions 审计样本与门禁阈值
 - [OUTPUT]: 对外提供 P2 四份交接产物与门禁汇总结果
-- [POS]: scripts 模块的 Phase 2 报告入口，供 npm run report:phase2 调用
+- [POS]: tools 模块的 Phase 2 报告入口，供 npm run report:phase2 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 

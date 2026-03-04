@@ -1,16 +1,16 @@
 /**
 - [INPUT]: 依赖补丁执行结果与 rollback_store 幂等/冲突规则
 - [OUTPUT]: 对外提供回滚成功、幂等与冲突检测测试并记录 P2 样本
-- [POS]: scripts 模块的 Phase 2 回滚测试入口，供 npm run test:rollback 调用
+- [POS]: tools 模块的 Phase 2 回滚测试入口，供 npm run test:rollback 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { applyImplementationPlan } from '../core/coder.mjs';
-import { createRollbackStore } from '../core/rollback-store.mjs';
-import { ERROR_CODES } from '../core/constants.mjs';
+import { applyImplementationPlan } from '../src/core/coder.mjs';
+import { createRollbackStore } from '../src/core/rollback-store.mjs';
+import { ERROR_CODES } from '../src/core/constants.mjs';
 import { appendP2Record } from './phase2-session-utils.mjs';
 
 function assert(condition, message) {

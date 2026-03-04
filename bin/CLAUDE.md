@@ -1,7 +1,7 @@
 <!--
-- [INPUT]: 依赖 /CLAUDE.md 的模块边界与 core 会话执行能力
-- [OUTPUT]: 提供 bin 子模块的 CLI 入口职责与命令映射
-- [POS]: 项目根目录下的可执行命令入口（L2）
+- [INPUT]: 依赖 /CLAUDE.md 的目录规范与 src/cli 的命令入口
+- [OUTPUT]: 提供 bin 目录的可执行包装入口说明
+- [POS]: 项目根目录的命令包装层（L2）
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 
@@ -9,14 +9,14 @@
 
 > L2 | 父级: /CLAUDE.md
 
-- 主要功能：提供 `cc2` 命令行入口，把 run/session 指令映射到 Orchestrator 与 Conversation Gateway，供终端用户直接使用。
-- 核心文件：`cc2.mjs`（命令解析）-> `core/orchestrator.mjs`（执行闭环）-> `core/conversation-gateway.mjs`（会话状态）-> `artifacts/p1|p3`（审计与回放）。
-- 实现原理：`cc2 run` 支持单次请求执行，`cc2 session start|ask|approve|resume|replay` 支持多轮会话、审批与回放；默认从 `.env` 读取 DeepSeek Key。
-- 相关文件：上游 [../core/CLAUDE.md](../core/CLAUDE.md)；上游 [../scripts/phase3-cli-smoke.mjs](../scripts/phase3-cli-smoke.mjs)。
-- 调用链路：`npm bin cc2`/`node bin/cc2.mjs` -> `core/conversation-gateway.mjs` + `core/orchestrator.mjs` -> `artifacts/p1|p3/*`。
+- 主要功能：提供可直接执行的命令包装入口，屏蔽源码目录变动对外部调用方式的影响。
+- 核心文件：`cc2.mjs`（可执行包装）-> `src/cli/cc2.mjs`（真实命令解析与执行）-> `src/core/*`（执行内核）。
+- 实现原理：包装层仅负责转发，不承载业务逻辑；业务实现统一沉淀在 `src/` 下，保证目录职责清晰。
+- 相关文件：上游 [../src/cli/CLAUDE.md](../src/cli/CLAUDE.md)；上游 [../tools/phase3-cli-smoke.mjs](../tools/phase3-cli-smoke.mjs)。
+- 调用链路：`node bin/cc2.mjs` -> `src/cli/cc2.mjs` -> `src/core/*` -> `artifacts/*`。
 
 ## 成员清单
 
-- [cc2.mjs](./cc2.mjs): `cc2` 命令入口，提供 run 与 session 子命令并输出统一 JSON 结果。
+- [cc2.mjs](./cc2.mjs): `cc2` 命令包装入口，转发到 `src/cli/cc2.mjs`。
 
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md

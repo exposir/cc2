@@ -1,16 +1,16 @@
 /**
 - [INPUT]: 依赖回滚冲突检测能力与冲突后降级策略
 - [OUTPUT]: 对外提供冲突触发降级测试并记录 P3 样本
-- [POS]: scripts 模块的 Phase 3 冲突测试入口，供 npm run test:conflict 调用
+- [POS]: tools 模块的 Phase 3 冲突测试入口，供 npm run test:conflict 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { runMvpWorkflow } from '../core/orchestrator.mjs';
-import { createRollbackStore } from '../core/rollback-store.mjs';
-import { ERROR_CODES } from '../core/constants.mjs';
+import { runMvpWorkflow } from '../src/core/orchestrator.mjs';
+import { createRollbackStore } from '../src/core/rollback-store.mjs';
+import { ERROR_CODES } from '../src/core/constants.mjs';
 import { appendP3Record, sessionToP3Record } from './phase3-session-utils.mjs';
 
 function assert(condition, message) {

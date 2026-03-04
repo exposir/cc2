@@ -1,7 +1,7 @@
 /**
 - [INPUT]: 依赖 cc2 CLI 命令入口与临时工作区样本
 - [OUTPUT]: 对外提供 run/session 命令冒烟验证结果
-- [POS]: scripts 模块的 Phase 3 CLI 冒烟测试入口，供 npm run cc2:smoke 调用
+- [POS]: tools 模块的 Phase 3 CLI 冒烟测试入口，供 npm run cc2:smoke 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 

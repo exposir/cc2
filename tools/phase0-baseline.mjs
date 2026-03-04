@@ -1,7 +1,7 @@
 /**
 - [INPUT]: 依赖 NDJSON 请求样本文件与 Phase 0 门禁阈值
 - [OUTPUT]: 对外提供 Phase 0 基线指标、覆盖报告、审计导出与门禁校验
-- [POS]: scripts 模块的 Phase 0 核心执行脚本，供 npm scripts 与执行包复用
+- [POS]: tools 模块的 Phase 0 核心执行脚本，供 npm scripts 与执行包复用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 

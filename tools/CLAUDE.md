@@ -1,24 +1,24 @@
 <!--
 - [INPUT]: 依赖 /CLAUDE.md 的模块边界与 Phase 文档中的执行门禁
-- [OUTPUT]: 提供 scripts 子模块的执行入口、脚本职责与调用约定
+- [OUTPUT]: 提供 tools 子模块的执行入口、脚本职责与调用约定
 - [POS]: 项目根目录下的脚本子模块索引（L2）
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 
-# /scripts/
+# /tools/
 
 > L2 | 父级: /CLAUDE.md
 
 - 主要功能：把 Phase 0-3 门禁转为可执行命令，覆盖基线采样、MVP 闭环、P2 精度增强、P3 会话灰度与 CLI 冒烟验证。
 - 核心文件：`phase0-baseline.mjs`（基线统计）-> `phase1-run-request.mjs`（真实请求）-> `phase2-autofix-test.mjs`/`phase2-memory-test.mjs`（P2 缺口验证）-> `phase3-*.mjs`（P3 会话/回放/冲突/报告）-> `phase3-cli-smoke.mjs`（CLI 全链路）。
-- 实现原理：脚本统一调用 `core/orchestrator` 与 `core/conversation-gateway`，将每次执行结果落盘到 `artifacts/p1`、`artifacts/p2`、`artifacts/p3`，并按门禁阈值判定是否通过。
-- 相关文件：同级 [../core/CLAUDE.md](../core/CLAUDE.md)；协议文档 [../TIL/Claude Code 2.0：Phase 2 执行包（精度增强）.md](../TIL/Claude%20Code%202.0：Phase%202%20执行包（精度增强）.md)；协议文档 [../TIL/Claude Code 2.0：Phase 3 执行包（灰度准备）.md](../TIL/Claude%20Code%202.0：Phase%203%20执行包（灰度准备）.md)。
-- 调用链路：`npm run <phase command>` -> `scripts/*.mjs` -> `core/*.mjs` -> `artifacts/p*/` 报告 -> 阶段门禁。
+- 实现原理：脚本统一调用 `src/core/orchestrator` 与 `src/core/conversation-gateway`，将每次执行结果落盘到 `artifacts/p1`、`artifacts/p2`、`artifacts/p3`，并按门禁阈值判定是否通过。
+- 相关文件：同级 [../src/core/CLAUDE.md](../src/core/CLAUDE.md)；同级 [../src/cli/CLAUDE.md](../src/cli/CLAUDE.md)；协议文档 [../docs/Claude Code 2.0：Phase 2 执行包（精度增强）.md](../docs/Claude%20Code%202.0：Phase%202%20执行包（精度增强）.md)；协议文档 [../docs/Claude Code 2.0：Phase 3 执行包（灰度准备）.md](../docs/Claude%20Code%202.0：Phase%203%20执行包（灰度准备）.md)。
+- 调用链路：`npm run <phase command>` -> `tools/*.mjs` -> `src/core/*.mjs` / `bin/cc2.mjs` -> `artifacts/p*/` 报告 -> 阶段门禁。
 
 ## 成员清单
 
 - [phase0-baseline.mjs](./phase0-baseline.mjs): 读取 Phase 0 NDJSON 样本并生成基线指标、覆盖报告、审计导出与门禁结果。
-- [phase0-lint.mjs](./phase0-lint.mjs): 对 `scripts/`、`core/`、`bin/` 下 `.mjs` 文件执行语法检查。
+- [phase0-lint.mjs](./phase0-lint.mjs): 对 `tools/`、`src/core/`、`src/cli/`、`bin/` 下 `.mjs` 文件执行语法检查。
 - [phase0-selftest.mjs](./phase0-selftest.mjs): 临时样本端到端验证 Phase 0 脚本输出与门禁。
 - [phase1-core-test.mjs](./phase1-core-test.mjs): 执行 Router->Architect->Coder->QA 最小闭环并落盘 session。
 - [phase1-approval-gate-e2e.mjs](./phase1-approval-gate-e2e.mjs): 验证未审批状态下的 bypass 会被阻断。

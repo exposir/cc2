@@ -1,14 +1,14 @@
 /**
 - [INPUT]: 依赖 Conversation Gateway 与 Orchestrator 澄清恢复链路
 - [OUTPUT]: 对外提供多轮会话、澄清恢复与执行落盘测试并记录 P3 样本
-- [POS]: scripts 模块的 Phase 3 会话测试入口，供 npm run test:dialogue-session 调用
+- [POS]: tools 模块的 Phase 3 会话测试入口，供 npm run test:dialogue-session 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { runWorkflowWithAutoFix } from '../core/orchestrator.mjs';
+import { runWorkflowWithAutoFix } from '../src/core/orchestrator.mjs';
 import {
   startConversationSession,
   appendConversationTurn,
@@ -16,7 +16,7 @@ import {
   resolveClarificationTurn,
   recordExecutionResult,
   loadConversationSession,
-} from '../core/conversation-gateway.mjs';
+} from '../src/core/conversation-gateway.mjs';
 import { appendP3Record, sessionToP3Record } from './phase3-session-utils.mjs';
 
 function assert(condition, message) {

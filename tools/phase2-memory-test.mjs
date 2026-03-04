@@ -1,15 +1,15 @@
 /**
 - [INPUT]: 依赖 MemoryStore 检索能力与 Orchestrator 记忆注入链路
 - [OUTPUT]: 对外提供默认检索与低置信扩检测试并记录 P2 样本
-- [POS]: scripts 模块的 Phase 2 记忆检索测试入口，供 npm run test:memory 调用
+- [POS]: tools 模块的 Phase 2 记忆检索测试入口，供 npm run test:memory 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { runMvpWorkflow } from '../core/orchestrator.mjs';
-import { createMemoryStore } from '../core/memory-store.mjs';
+import { runMvpWorkflow } from '../src/core/orchestrator.mjs';
+import { createMemoryStore } from '../src/core/memory-store.mjs';
 import { appendP2Record, sessionToP2Record } from './phase2-session-utils.mjs';
 
 function assert(condition, message) {
