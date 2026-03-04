@@ -1,0 +1,20 @@
+{
+  "request_id": "ai-native-smoke-001",
+  "plan_id": "plan_mmb0rlo4_0qwbje",
+  "generated_at": "2026-03-03T19:47:17.236Z",
+  "llm_provider": "deepseek",
+  "llm_model": "deepseek-chat",
+  "changes": [
+    {
+      "change_id": "chg_mmb0rlo4_2yyuai",
+      "plan_item_id": "PLAN-01",
+      "tool": "replace_ast_node",
+      "input": {
+        "target_path": "ai-native-smoke.js",
+        "allow_create": false,
+        "node_id": "__FULL_FILE__",
+        "new_code": "export function add(a, b) {\n  return a + b;\n}"
+      }
+    }
+  ]
+}

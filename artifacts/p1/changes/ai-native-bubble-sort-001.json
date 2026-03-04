@@ -1,0 +1,20 @@
+{
+  "request_id": "ai-native-bubble-sort-001",
+  "plan_id": "plan_mmb0vugk_4x0kka",
+  "generated_at": "2026-03-03T19:50:35.472Z",
+  "llm_provider": "deepseek",
+  "llm_model": "deepseek-chat",
+  "changes": [
+    {
+      "change_id": "chg_mmb0vugk_ted74j",
+      "plan_item_id": "PLAN-01",
+      "tool": "replace_ast_node",
+      "input": {
+        "target_path": "bubble-sort-cc2.js",
+        "allow_create": false,
+        "node_id": "__FULL_FILE__",
+        "new_code": "function bubbleSort(arr, compareFn) {\n    if (!Array.isArray(arr)) {\n        throw new TypeError('Expected an array');\n    }\n    \n    // 创建数组副本\n    const sorted = [...arr];\n    \n    // 默认比较函数（升序）\n    const comparator = compareFn || ((a, b) => a - b);\n    \n    const n = sorted.length;\n    let swapped;\n    \n    do {\n        swapped = false;\n        for (let i = 0; i < n - 1; i++) {\n            if (comparator(sorted[i], sorted[i + 1]) > 0) {\n                // 交换元素\n                [sorted[i], sorted[i + 1]] = [sorted[i + 1], sorted[i]];\n                swapped = true;\n            }\n        }\n    } while (swapped);\n    \n    return sorted;\n}\n\n// 导出函数\nmodule.exports = bubbleSort;\n\n// 最小 main 示例\nif (require.main === module) {\n    // 示例 1: 默认升序排序\n    const numbers = [64, 34, 25, 12, 22, 11, 90];\n    console.log('原始数组:', numbers);\n    console.log('排序后:', bubbleSort(numbers));\n    console.log('原数组未改变:', numbers);\n    \n    // 示例 2: 降序排序\n    const descending = bubbleSort(numbers, (a, b) => b - a);\n    console.log('降序排序:', descending);\n    \n    // 示例 3: 字符串数组排序\n    const fruits = ['banana', 'apple', 'cherry', 'date'];\n    console.log('水果排序:', bubbleSort(fruits, (a, b) => a.localeCompare(b)));\n    \n    // 示例 4: 对象数组排序\n    const people = [\n        { name: 'Alice', age: 30 },\n        { name: 'Bob', age: 25 },\n        { name: 'Charlie', age: 35 }\n    ];\n    const sortedByAge = bubbleSort(people, (a, b) => a.age - b.age);\n    console.log('按年龄排序:', sortedByAge);\n}"
+      }
+    }
+  ]
+}

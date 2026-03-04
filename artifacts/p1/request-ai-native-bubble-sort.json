@@ -1,0 +1,9 @@
+{
+  "request_id": "ai-native-bubble-sort-001",
+  "intent": "code_change",
+  "prompt": "在 bubble-sort-cc2.js 中实现一个可复用的冒泡排序函数 bubbleSort(arr, compareFn)，要求不修改原数组，支持自定义 comparator，导出函数，并附带一个最小 main 示例。",
+  "reviewer": "local-user",
+  "qa_commands": [
+    "node --check bubble-sort-cc2.js"
+  ]
+}

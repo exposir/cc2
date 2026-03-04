@@ -1,0 +1,20 @@
+{
+  "request_id": "optimize-quicksort-cc2",
+  "plan_id": "plan_mmb0g5np_calfs6",
+  "generated_at": "2026-03-03T19:38:23.369Z",
+  "llm_provider": null,
+  "llm_model": null,
+  "changes": [
+    {
+      "change_id": "chg_mmb0g5np_eog33v",
+      "plan_item_id": "PLAN-01",
+      "tool": "replace_ast_node",
+      "input": {
+        "target_path": "quick-sort-cc2.js",
+        "allow_create": false,
+        "node_id": "__FULL_FILE__",
+        "new_code": "/**\n- [INPUT]: 依赖 number 数组或可比较值数组输入，可选 comparator\n- [OUTPUT]: 对外提供 quickSort 函数与示例输出\n- [POS]: 项目根目录的算法示例文件，演示高性能快速排序实现\n- [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md\n*/\n\nconst INSERTION_SORT_THRESHOLD = 16;\n\nfunction defaultCompare(a, b) {\n  if (a === b) return 0;\n  return a < b ? -1 : 1;\n}\n\nfunction insertionSort(arr, left, right, compare) {\n  for (let i = left + 1; i <= right; i += 1) {\n    const value = arr[i];\n    let j = i - 1;\n    while (j >= left && compare(arr[j], value) > 0) {\n      arr[j + 1] = arr[j];\n      j -= 1;\n    }\n    arr[j + 1] = value;\n  }\n}\n\nfunction choosePivot(arr, left, right, compare) {\n  const mid = left + ((right - left) >> 1);\n\n  if (compare(arr[left], arr[mid]) > 0) {\n    [arr[left], arr[mid]] = [arr[mid], arr[left]];\n  }\n  if (compare(arr[left], arr[right]) > 0) {\n    [arr[left], arr[right]] = [arr[right], arr[left]];\n  }\n  if (compare(arr[mid], arr[right]) > 0) {\n    [arr[mid], arr[right]] = [arr[right], arr[mid]];\n  }\n\n  return arr[mid];\n}\n\nfunction quickSortRange(arr, left, right, compare) {\n  while (left < right) {\n    if (right - left + 1 <= INSERTION_SORT_THRESHOLD) {\n      insertionSort(arr, left, right, compare);\n      return;\n    }\n\n    const pivot = choosePivot(arr, left, right, compare);\n\n    let lt = left;\n    let i = left;\n    let gt = right;\n\n    while (i <= gt) {\n      const cmp = compare(arr[i], pivot);\n      if (cmp < 0) {\n        [arr[lt], arr[i]] = [arr[i], arr[lt]];\n        lt += 1;\n        i += 1;\n      } else if (cmp > 0) {\n        [arr[i], arr[gt]] = [arr[gt], arr[i]];\n        gt -= 1;\n      } else {\n        i += 1;\n      }\n    }\n\n    if (lt - left < right - gt) {\n      quickSortRange(arr, left, lt - 1, compare);\n      left = gt + 1;\n    } else {\n      quickSortRange(arr, gt + 1, right, compare);\n      right = lt - 1;\n    }\n  }\n}\n\n// ---------- quick sort (non-mutating) ----------\nfunction quickSort(arr, compareFn = defaultCompare) {\n  if (!Array.isArray(arr)) {\n    throw new TypeError(\"quickSort expects an array.\");\n  }\n\n  if (typeof compareFn !== \"function\") {\n    throw new TypeError(\"quickSort comparator must be a function.\");\n  }\n\n  if (arr.length <= 1) {\n    return arr.slice();\n  }\n\n  const output = arr.slice();\n  quickSortRange(output, 0, output.length - 1, compareFn);\n  return output;\n}\n\nmodule.exports = { quickSort };\n\nif (require.main === module) {\n  const input = [9, 4, 1, 7, 3, 8, 2, 6, 5, 5, 5, 2];\n  console.log(\"input :\", input);\n  console.log(\"sorted:\", quickSort(input));\n}\n"
+      }
+    }
+  ]
+}

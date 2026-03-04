@@ -1,0 +1,7 @@
+{
+  "request_id": "ai-native-smoke-002",
+  "intent": "code_change",
+  "prompt": "在 debounce-cc2.js 文件末尾追加一行注释 // ai-native-smoke",
+  "reviewer": "local-user",
+  "qa_commands": ["node --check debounce-cc2.js"]
+}

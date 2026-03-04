@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-03-03T20:16:16.270Z",
+  "total_conflicts": 9,
+  "by_scenario": {
+    "rollback_conflict_detected": 9
+  }
+}

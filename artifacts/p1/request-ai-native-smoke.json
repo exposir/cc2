@@ -1,0 +1,7 @@
+{
+  "request_id": "ai-native-smoke-001",
+  "intent": "code_change",
+  "prompt": "新建一个 ai-native-smoke.js，导出一个 add(a,b) 函数",
+  "reviewer": "local-user",
+  "qa_commands": ["node --check ai-native-smoke.js"]
+}

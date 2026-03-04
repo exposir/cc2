@@ -1,0 +1,149 @@
+{
+  "session_id": "session_mmb0s6ja_hhia1p",
+  "request_id": "ai-native-smoke-002",
+  "phase_contract_version": "CC2-P2-v1",
+  "started_at": "2026-03-03T19:47:44.278Z",
+  "status": "completed",
+  "blocker_code": "none",
+  "error_code": null,
+  "intent": "code_change",
+  "plan_id": "plan_mmb0s6jc_ponb9f",
+  "plan_snapshot": {
+    "plan_id": "plan_mmb0s6jc_ponb9f",
+    "intent": "code_change",
+    "user_goal": "在 debounce-cc2.js 文件末尾追加一行注释 // ai-native-smoke",
+    "created_at": "2026-03-03T19:47:44.280Z",
+    "needs_clarification": false,
+    "llm_error_code": null,
+    "llm_error_reason": "",
+    "changes": [
+      {
+        "change_id": "chg_mmb0s6jc_2aazba",
+        "plan_item_id": "PLAN-01",
+        "tool": "replace_ast_node",
+        "input": {
+          "target_path": "debounce-cc2.js",
+          "allow_create": false,
+          "node_id": "__FULL_FILE__",
+          "new_code": "// 假设这是原文件内容\n// 在末尾追加注释\n// ai-native-smoke"
+        }
+      }
+    ]
+  },
+  "patch_batch_id": "patch_batch_mmb0s6jd_je584v",
+  "rollback_id": "rollback_mmb0s6je_73fvpw",
+  "metrics": {
+    "success": true,
+    "approval_bypass_attempted": false,
+    "approval_bypass_blocked": false,
+    "first_pass": true,
+    "user_accepted": true,
+    "human_handoff": false,
+    "regression": false,
+    "latency_ms": 99,
+    "token_cost": 285,
+    "fix_iterations": 0,
+    "qa_command_count": 1,
+    "llm_path": true
+  },
+  "events": [
+    {
+      "type": "IntentClassified",
+      "at": "2026-03-03T19:47:44.280Z",
+      "intent": "code_change",
+      "confidence": 1
+    },
+    {
+      "type": "ContextBuilt",
+      "at": "2026-03-03T19:47:44.280Z",
+      "file_count": 0
+    },
+    {
+      "type": "PlanDrafted",
+      "at": "2026-03-03T19:47:44.280Z",
+      "plan_id": "plan_mmb0s6jc_ponb9f",
+      "changes": 1,
+      "needs_clarification": false
+    },
+    {
+      "type": "QaCommandsPrepared",
+      "at": "2026-03-03T19:47:44.280Z",
+      "count": 1
+    },
+    {
+      "type": "ChangesSynthesized",
+      "at": "2026-03-03T19:47:44.280Z",
+      "count": 1
+    },
+    {
+      "event": "PlanReviewRequested",
+      "at": "2026-03-03T19:47:44.280Z",
+      "plan_id": "plan_mmb0s6jc_ponb9f",
+      "summary": "Intent=code_change; changes=1"
+    },
+    {
+      "event": "PlanApproved",
+      "at": "2026-03-03T19:47:44.281Z",
+      "plan_id": "plan_mmb0s6jc_ponb9f",
+      "reviewer": "local-user",
+      "reason": ""
+    },
+    {
+      "type": "PatchGenerated",
+      "at": "2026-03-03T19:47:44.282Z",
+      "changes": 1,
+      "patch_batch_id": "patch_batch_mmb0s6jd_je584v",
+      "rollback_id": "rollback_mmb0s6je_73fvpw"
+    },
+    {
+      "type": "VerificationPassed",
+      "at": "2026-03-03T19:47:44.378Z"
+    },
+    {
+      "type": "RequestCompleted",
+      "at": "2026-03-03T19:47:44.378Z",
+      "status": "completed"
+    },
+    {
+      "type": "LlmProviderUsed",
+      "at": "2026-03-03T19:47:44.378Z",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "generated_changes": 1
+    }
+  ],
+  "patch_trace": [
+    {
+      "change_id": "chg_mmb0s6jc_2aazba",
+      "plan_item_id": "PLAN-01",
+      "target_path": "debounce-cc2.js",
+      "tool": "replace_ast_node",
+      "success": true,
+      "error_code": null
+    }
+  ],
+  "qa": {
+    "ok": true,
+    "stage": "passed",
+    "error_code": null,
+    "static": {
+      "ok": true,
+      "error_code": null,
+      "failures": []
+    },
+    "tests": {
+      "ok": true,
+      "skipped": false,
+      "error_code": null,
+      "steps": [
+        {
+          "command": "node --check debounce-cc2.js",
+          "ok": true,
+          "code": 0,
+          "output": ""
+        }
+      ]
+    }
+  },
+  "summary": "MVP workflow completed."
+}

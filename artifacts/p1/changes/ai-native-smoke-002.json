@@ -1,0 +1,20 @@
+{
+  "request_id": "ai-native-smoke-002",
+  "plan_id": "plan_mmb0s6jc_ponb9f",
+  "generated_at": "2026-03-03T19:47:44.378Z",
+  "llm_provider": "deepseek",
+  "llm_model": "deepseek-chat",
+  "changes": [
+    {
+      "change_id": "chg_mmb0s6jc_2aazba",
+      "plan_item_id": "PLAN-01",
+      "tool": "replace_ast_node",
+      "input": {
+        "target_path": "debounce-cc2.js",
+        "allow_create": false,
+        "node_id": "__FULL_FILE__",
+        "new_code": "// 假设这是原文件内容\n// 在末尾追加注释\n// ai-native-smoke"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "request_id": "create-debounce-by-cc2",
+  "plan_id": "plan_mmb0mr6l_g336hd",
+  "generated_at": "2026-03-03T19:43:31.177Z",
+  "llm_provider": null,
+  "llm_model": null,
+  "changes": [
+    {
+      "change_id": "chg_mmb0mr6l_0q7wzl",
+      "plan_item_id": "PLAN-01",
+      "tool": "text_patch",
+      "input": {
+        "target_path": "debounce-cc2.js",
+        "allow_create": true,
+        "find": "",
+        "replace": "/**\n- [INPUT]: 依赖函数 fn、延迟 wait 与可选 immediate 配置\n- [OUTPUT]: 对外提供 debounce 工具函数（含 cancel/flush）\n- [POS]: 项目根目录的通用工具示例文件，演示防抖函数实现\n- [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md\n*/\n\nfunction debounce(fn, wait = 300, options = {}) {\n  if (typeof fn !== \"function\") {\n    throw new TypeError(\"debounce expects a function.\");\n  }\n\n  const delay = Number(wait);\n  if (!Number.isFinite(delay) || delay < 0) {\n    throw new TypeError(\"wait must be a non-negative number.\");\n  }\n\n  const immediate = Boolean(options.immediate);\n  let timer = null;\n  let lastArgs = null;\n  let lastThis = null;\n  let lastResult;\n\n  function invoke() {\n    lastResult = fn.apply(lastThis, lastArgs);\n    lastArgs = null;\n    lastThis = null;\n    return lastResult;\n  }\n\n  function debounced(...args) {\n    lastArgs = args;\n    lastThis = this;\n\n    if (timer) {\n      clearTimeout(timer);\n    }\n\n    const callNow = immediate && !timer;\n\n    timer = setTimeout(() => {\n      timer = null;\n      if (!immediate && lastArgs) {\n        invoke();\n      }\n    }, delay);\n\n    if (callNow) {\n      return invoke();\n    }\n\n    return lastResult;\n  }\n\n  debounced.cancel = function cancel() {\n    if (timer) {\n      clearTimeout(timer);\n      timer = null;\n    }\n    lastArgs = null;\n    lastThis = null;\n  };\n\n  debounced.flush = function flush() {\n    if (!timer) {\n      return lastResult;\n    }\n\n    clearTimeout(timer);\n    timer = null;\n\n    if (lastArgs) {\n      return invoke();\n    }\n\n    return lastResult;\n  };\n\n  return debounced;\n}\n\nmodule.exports = { debounce };\n\nif (require.main === module) {\n  let count = 0;\n  const fn = () => {\n    count += 1;\n    console.log(\"invoked\", count);\n  };\n\n  const d = debounce(fn, 100);\n  d();\n  d();\n  d();\n\n  setTimeout(() => {\n    d();\n  }, 150);\n}\n"
+      }
+    }
+  ]
+}

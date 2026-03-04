@@ -1,0 +1,18 @@
+{
+  "request_id": "create-quicksort-by-cc2",
+  "intent": "code_change",
+  "prompt": "新建一个 js 快排文件",
+  "reviewer": "local-user",
+  "changes": [
+    {
+      "tool": "text_patch",
+      "target_path": "quick-sort-cc2.js",
+      "find": "",
+      "replace": "/**\n- [INPUT]: 依赖 number 数组输入\n- [OUTPUT]: 对外提供 quickSort 函数与示例输出\n- [POS]: 项目根目录的算法示例文件，演示快速排序实现\n- [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md\n*/\n\nfunction quickSort(arr) {\n  if (!Array.isArray(arr)) {\n    throw new TypeError(\"quickSort expects an array.\");\n  }\n\n  if (arr.length <= 1) {\n    return arr.slice();\n  }\n\n  const pivot = arr[arr.length - 1];\n  const left = [];\n  const right = [];\n\n  for (let i = 0; i < arr.length - 1; i += 1) {\n    if (arr[i] <= pivot) {\n      left.push(arr[i]);\n    } else {\n      right.push(arr[i]);\n    }\n  }\n\n  return quickSort(left).concat(pivot, quickSort(right));\n}\n\nmodule.exports = { quickSort };\n\nif (require.main === module) {\n  const input = [9, 4, 1, 7, 3, 8, 2, 6, 5];\n  console.log(\"input :\", input);\n  console.log(\"sorted:\", quickSort(input));\n}\n",
+      "allow_create": true
+    }
+  ],
+  "qa_commands": [
+    "node --check quick-sort-cc2.js"
+  ]
+}

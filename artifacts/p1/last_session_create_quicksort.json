@@ -1,0 +1,115 @@
+{
+  "session_id": "session_mmb09137_k2qhzr",
+  "request_id": "create-quicksort-by-cc2",
+  "phase_contract_version": "CC2-P2-v1",
+  "started_at": "2026-03-03T19:32:50.755Z",
+  "status": "completed",
+  "blocker_code": "none",
+  "error_code": null,
+  "intent": "code_change",
+  "plan_id": "plan_mmb09138_7gnjal",
+  "patch_batch_id": "patch_batch_mmb09138_ml7vhx",
+  "rollback_id": "rollback_mmb09138_o1slmz",
+  "metrics": {
+    "success": true,
+    "approval_bypass_attempted": false,
+    "approval_bypass_blocked": false,
+    "first_pass": true,
+    "user_accepted": true,
+    "human_handoff": false,
+    "regression": false,
+    "latency_ms": 78,
+    "token_cost": null,
+    "fix_iterations": 0,
+    "qa_command_count": 1,
+    "llm_path": false
+  },
+  "events": [
+    {
+      "type": "IntentClassified",
+      "at": "2026-03-03T19:32:50.755Z",
+      "intent": "code_change",
+      "confidence": 1
+    },
+    {
+      "type": "ContextBuilt",
+      "at": "2026-03-03T19:32:50.756Z",
+      "file_count": 0
+    },
+    {
+      "type": "PlanDrafted",
+      "at": "2026-03-03T19:32:50.756Z",
+      "plan_id": "plan_mmb09138_7gnjal",
+      "changes": 1,
+      "needs_clarification": false
+    },
+    {
+      "type": "QaCommandsPrepared",
+      "at": "2026-03-03T19:32:50.756Z",
+      "count": 1
+    },
+    {
+      "event": "PlanReviewRequested",
+      "at": "2026-03-03T19:32:50.756Z",
+      "plan_id": "plan_mmb09138_7gnjal",
+      "summary": "Intent=code_change; changes=1"
+    },
+    {
+      "event": "PlanApproved",
+      "at": "2026-03-03T19:32:50.756Z",
+      "plan_id": "plan_mmb09138_7gnjal",
+      "reviewer": "local-user",
+      "reason": ""
+    },
+    {
+      "type": "PatchGenerated",
+      "at": "2026-03-03T19:32:50.756Z",
+      "changes": 1,
+      "patch_batch_id": "patch_batch_mmb09138_ml7vhx",
+      "rollback_id": "rollback_mmb09138_o1slmz"
+    },
+    {
+      "type": "VerificationPassed",
+      "at": "2026-03-03T19:32:50.833Z"
+    },
+    {
+      "type": "RequestCompleted",
+      "at": "2026-03-03T19:32:50.833Z",
+      "status": "completed"
+    }
+  ],
+  "patch_trace": [
+    {
+      "change_id": "chg_mmb09138_dwk08v",
+      "plan_item_id": "PLAN-01",
+      "target_path": "quick-sort-cc2.js",
+      "tool": "text_patch",
+      "success": true,
+      "error_code": null
+    }
+  ],
+  "qa": {
+    "ok": true,
+    "stage": "passed",
+    "error_code": null,
+    "static": {
+      "ok": true,
+      "error_code": null,
+      "failures": []
+    },
+    "tests": {
+      "ok": true,
+      "skipped": false,
+      "error_code": null,
+      "steps": [
+        {
+          "command": "node --check quick-sort-cc2.js",
+          "ok": true,
+          "code": 0,
+          "output": ""
+        }
+      ]
+    }
+  },
+  "summary": "MVP workflow completed."
+}

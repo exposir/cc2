@@ -1,0 +1,478 @@
+{
+  "generated_at": "2026-03-03T20:16:25.544Z",
+  "items": [
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmaychyu_2w50fk",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample.mjs",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmaycyo0_fd1mbb",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample.mjs",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmaye090_jkqz5c",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample.mjs",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    },
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmayuxsd_3y76e4",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample-a.mjs",
+          "success": true,
+          "error_code": null
+        },
+        {
+          "change_id": "chg_mmayuxsd_o6pqv7",
+          "plan_item_id": "PLAN-02",
+          "target_path": "sample-b.mjs",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmayv6lu_6my7y8",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample-a.mjs",
+          "success": true,
+          "error_code": null
+        },
+        {
+          "change_id": "chg_mmayv6lu_eknn80",
+          "plan_item_id": "PLAN-02",
+          "target_path": "sample-b.mjs",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    },
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmazgvg5_w77pjy",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample-a.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        },
+        {
+          "change_id": "chg_mmazgvg5_i8rmr7",
+          "plan_item_id": "PLAN-02",
+          "target_path": "sample-b.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmazhs1o_oz9k3i",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample-a.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        },
+        {
+          "change_id": "chg_mmazhs1o_h5wlw2",
+          "plan_item_id": "PLAN-02",
+          "target_path": "sample-b.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmazjj4s_gl2g47",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample-a.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        },
+        {
+          "change_id": "chg_mmazjj4s_m4i110",
+          "plan_item_id": "PLAN-02",
+          "target_path": "sample-b.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmazu71v_zfsyjm",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample-a.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        },
+        {
+          "change_id": "chg_mmazu71v_2jezma",
+          "plan_item_id": "PLAN-02",
+          "target_path": "sample-b.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmazz9mb_p1bmjs",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample-a.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        },
+        {
+          "change_id": "chg_mmazz9mb_hmja88",
+          "plan_item_id": "PLAN-02",
+          "target_path": "sample-b.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    },
+    {
+      "trace_id": "create-quicksort-by-cc2",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmb09138_dwk08v",
+          "plan_item_id": "PLAN-01",
+          "target_path": "quick-sort-cc2.js",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "optimize-quicksort-cc2",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmb0ay70_4vtzit",
+          "plan_item_id": "PLAN-01",
+          "target_path": "quick-sort-cc2.js",
+          "tool": "replace_ast_node",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "optimize-quicksort-cc2",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmb0g5np_eog33v",
+          "plan_item_id": "PLAN-01",
+          "target_path": "quick-sort-cc2.js",
+          "tool": "replace_ast_node",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmb0g5xa_0do29m",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample-a.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        },
+        {
+          "change_id": "chg_mmb0g5xa_6obdwx",
+          "plan_item_id": "PLAN-02",
+          "target_path": "sample-b.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    },
+    {
+      "trace_id": "create-debounce-by-cc2",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmb0i305_iy0ked",
+          "plan_item_id": "PLAN-01",
+          "target_path": "debounce-cc2.js",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "create-debounce-by-cc2",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmb0mkl1_rkro2x",
+          "plan_item_id": "PLAN-01",
+          "target_path": "debounce-cc2.js",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "create-debounce-by-cc2",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmb0mr6l_0q7wzl",
+          "plan_item_id": "PLAN-01",
+          "target_path": "debounce-cc2.js",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmb0q2ef_p8elqq",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample-a.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        },
+        {
+          "change_id": "chg_mmb0q2ef_zwz31j",
+          "plan_item_id": "PLAN-02",
+          "target_path": "sample-b.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    },
+    {
+      "trace_id": "ai-native-smoke-001",
+      "status": "failed",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmb0rlo4_2yyuai",
+          "plan_item_id": "PLAN-01",
+          "target_path": "ai-native-smoke.js",
+          "tool": "replace_ast_node",
+          "success": false,
+          "error_code": "ERR_TARGET_FILE_NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "trace_id": "ai-native-smoke-002",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmb0s6jc_2aazba",
+          "plan_item_id": "PLAN-01",
+          "target_path": "debounce-cc2.js",
+          "tool": "replace_ast_node",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "ai-native-bubble-sort-001",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmb0vugk_ted74j",
+          "plan_item_id": "PLAN-01",
+          "target_path": "bubble-sort-cc2.js",
+          "tool": "replace_ast_node",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmb1qp4u_mmauas",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample-a.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        },
+        {
+          "change_id": "chg_mmb1qp4u_52lh9z",
+          "plan_item_id": "PLAN-02",
+          "target_path": "sample-b.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    },
+    {
+      "trace_id": "phase1-core-test",
+      "status": "success",
+      "patch_trace": [
+        {
+          "change_id": "chg_mmb1t233_2sj8d3",
+          "plan_item_id": "PLAN-01",
+          "target_path": "sample-a.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        },
+        {
+          "change_id": "chg_mmb1t233_kv83cp",
+          "plan_item_id": "PLAN-02",
+          "target_path": "sample-b.mjs",
+          "tool": "text_patch",
+          "success": true,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "trace_id": "phase1-approval-gate-e2e",
+      "status": "failed",
+      "patch_trace": []
+    }
+  ]
+}

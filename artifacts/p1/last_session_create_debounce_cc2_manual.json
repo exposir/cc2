@@ -1,0 +1,137 @@
+{
+  "session_id": "session_mmb0mr6k_7ynujv",
+  "request_id": "create-debounce-by-cc2",
+  "phase_contract_version": "CC2-P2-v1",
+  "started_at": "2026-03-03T19:43:31.100Z",
+  "status": "completed",
+  "blocker_code": "none",
+  "error_code": null,
+  "intent": "code_change",
+  "plan_id": "plan_mmb0mr6l_g336hd",
+  "plan_snapshot": {
+    "plan_id": "plan_mmb0mr6l_g336hd",
+    "intent": "code_change",
+    "user_goal": "新建一个 js 防抖函数文件",
+    "created_at": "2026-03-03T19:43:31.101Z",
+    "needs_clarification": false,
+    "llm_error_code": null,
+    "llm_error_reason": "",
+    "changes": [
+      {
+        "change_id": "chg_mmb0mr6l_0q7wzl",
+        "plan_item_id": "PLAN-01",
+        "tool": "text_patch",
+        "input": {
+          "target_path": "debounce-cc2.js",
+          "allow_create": true,
+          "find": "",
+          "replace": "/**\n- [INPUT]: 依赖函数 fn、延迟 wait 与可选 immediate 配置\n- [OUTPUT]: 对外提供 debounce 工具函数（含 cancel/flush）\n- [POS]: 项目根目录的通用工具示例文件，演示防抖函数实现\n- [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md\n*/\n\nfunction debounce(fn, wait = 300, options = {}) {\n  if (typeof fn !== \"function\") {\n    throw new TypeError(\"debounce expects a function.\");\n  }\n\n  const delay = Number(wait);\n  if (!Number.isFinite(delay) || delay < 0) {\n    throw new TypeError(\"wait must be a non-negative number.\");\n  }\n\n  const immediate = Boolean(options.immediate);\n  let timer = null;\n  let lastArgs = null;\n  let lastThis = null;\n  let lastResult;\n\n  function invoke() {\n    lastResult = fn.apply(lastThis, lastArgs);\n    lastArgs = null;\n    lastThis = null;\n    return lastResult;\n  }\n\n  function debounced(...args) {\n    lastArgs = args;\n    lastThis = this;\n\n    if (timer) {\n      clearTimeout(timer);\n    }\n\n    const callNow = immediate && !timer;\n\n    timer = setTimeout(() => {\n      timer = null;\n      if (!immediate && lastArgs) {\n        invoke();\n      }\n    }, delay);\n\n    if (callNow) {\n      return invoke();\n    }\n\n    return lastResult;\n  }\n\n  debounced.cancel = function cancel() {\n    if (timer) {\n      clearTimeout(timer);\n      timer = null;\n    }\n    lastArgs = null;\n    lastThis = null;\n  };\n\n  debounced.flush = function flush() {\n    if (!timer) {\n      return lastResult;\n    }\n\n    clearTimeout(timer);\n    timer = null;\n\n    if (lastArgs) {\n      return invoke();\n    }\n\n    return lastResult;\n  };\n\n  return debounced;\n}\n\nmodule.exports = { debounce };\n\nif (require.main === module) {\n  let count = 0;\n  const fn = () => {\n    count += 1;\n    console.log(\"invoked\", count);\n  };\n\n  const d = debounce(fn, 100);\n  d();\n  d();\n  d();\n\n  setTimeout(() => {\n    d();\n  }, 150);\n}\n"
+        }
+      }
+    ]
+  },
+  "patch_batch_id": "patch_batch_mmb0mr6m_covwa1",
+  "rollback_id": "rollback_mmb0mr6m_0ofmsd",
+  "metrics": {
+    "success": true,
+    "approval_bypass_attempted": false,
+    "approval_bypass_blocked": false,
+    "first_pass": true,
+    "user_accepted": true,
+    "human_handoff": false,
+    "regression": false,
+    "latency_ms": 76,
+    "token_cost": null,
+    "fix_iterations": 0,
+    "qa_command_count": 1,
+    "llm_path": false
+  },
+  "events": [
+    {
+      "type": "IntentClassified",
+      "at": "2026-03-03T19:43:31.101Z",
+      "intent": "code_change",
+      "confidence": 1
+    },
+    {
+      "type": "ContextBuilt",
+      "at": "2026-03-03T19:43:31.101Z",
+      "file_count": 0
+    },
+    {
+      "type": "PlanDrafted",
+      "at": "2026-03-03T19:43:31.101Z",
+      "plan_id": "plan_mmb0mr6l_g336hd",
+      "changes": 1,
+      "needs_clarification": false
+    },
+    {
+      "type": "QaCommandsPrepared",
+      "at": "2026-03-03T19:43:31.101Z",
+      "count": 1
+    },
+    {
+      "event": "PlanReviewRequested",
+      "at": "2026-03-03T19:43:31.101Z",
+      "plan_id": "plan_mmb0mr6l_g336hd",
+      "summary": "Intent=code_change; changes=1"
+    },
+    {
+      "event": "PlanApproved",
+      "at": "2026-03-03T19:43:31.102Z",
+      "plan_id": "plan_mmb0mr6l_g336hd",
+      "reviewer": "local-user",
+      "reason": ""
+    },
+    {
+      "type": "PatchGenerated",
+      "at": "2026-03-03T19:43:31.102Z",
+      "changes": 1,
+      "patch_batch_id": "patch_batch_mmb0mr6m_covwa1",
+      "rollback_id": "rollback_mmb0mr6m_0ofmsd"
+    },
+    {
+      "type": "VerificationPassed",
+      "at": "2026-03-03T19:43:31.177Z"
+    },
+    {
+      "type": "RequestCompleted",
+      "at": "2026-03-03T19:43:31.177Z",
+      "status": "completed"
+    }
+  ],
+  "patch_trace": [
+    {
+      "change_id": "chg_mmb0mr6l_0q7wzl",
+      "plan_item_id": "PLAN-01",
+      "target_path": "debounce-cc2.js",
+      "tool": "text_patch",
+      "success": true,
+      "error_code": null
+    }
+  ],
+  "qa": {
+    "ok": true,
+    "stage": "passed",
+    "error_code": null,
+    "static": {
+      "ok": true,
+      "error_code": null,
+      "failures": []
+    },
+    "tests": {
+      "ok": true,
+      "skipped": false,
+      "error_code": null,
+      "steps": [
+        {
+          "command": "node --check debounce-cc2.js",
+          "ok": true,
+          "code": 0,
+          "output": ""
+        }
+      ]
+    }
+  },
+  "summary": "MVP workflow completed."
+}
