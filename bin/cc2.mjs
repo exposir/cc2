@@ -2,7 +2,7 @@
 /**
 - [INPUT]: 依赖用户命令行参数、会话状态文件与 core 执行能力
 - [OUTPUT]: 对外提供 cc2 命令行入口（run/session start|ask|approve|resume|replay）
-- [POS]: claude-code-2.0 的 CLI 入口，连接用户终端与微智能体执行链路
+- [POS]: 项目根目录的 CLI 入口，连接用户终端与微智能体执行链路
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 */
 

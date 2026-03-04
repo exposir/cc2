@@ -1,5 +1,5 @@
 /**
-- [INPUT]: 依赖 claude-code-2.0 下 scripts/core/bin 目录的 Node ESM 文件
+- [INPUT]: 依赖项目根目录下 scripts/core/bin 目录的 Node ESM 文件
 - [OUTPUT]: 对外提供 scripts/core 模块的统一语法检查能力
 - [POS]: scripts 模块的 lint 入口，供 npm run lint 调用
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md

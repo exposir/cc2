@@ -1,18 +1,18 @@
 <!--
-- [INPUT]: 依赖 /claude-code-2.0/CLAUDE.md 的模块边界与 Phase 文档中的执行门禁
+- [INPUT]: 依赖 /CLAUDE.md 的模块边界与 Phase 文档中的执行门禁
 - [OUTPUT]: 提供 scripts 子模块的执行入口、脚本职责与调用约定
-- [POS]: claude-code-2.0 模块下的脚本子模块索引（L2）
+- [POS]: 项目根目录下的脚本子模块索引（L2）
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 
-# claude-code-2.0/scripts/
+# /scripts/
 
-> L2 | 父级: /claude-code-2.0/CLAUDE.md
+> L2 | 父级: /CLAUDE.md
 
 - 主要功能：把 Phase 0-3 门禁转为可执行命令，覆盖基线采样、MVP 闭环、P2 精度增强、P3 会话灰度与 CLI 冒烟验证。
 - 核心文件：`phase0-baseline.mjs`（基线统计）-> `phase1-run-request.mjs`（真实请求）-> `phase2-autofix-test.mjs`/`phase2-memory-test.mjs`（P2 缺口验证）-> `phase3-*.mjs`（P3 会话/回放/冲突/报告）-> `phase3-cli-smoke.mjs`（CLI 全链路）。
 - 实现原理：脚本统一调用 `core/orchestrator` 与 `core/conversation-gateway`，将每次执行结果落盘到 `artifacts/p1`、`artifacts/p2`、`artifacts/p3`，并按门禁阈值判定是否通过。
-- 相关文件：上游 [../../package.json](../../package.json)；同级 [../core/CLAUDE.md](../core/CLAUDE.md)；协议文档 [../../TIL/Claude Code 2.0：Phase 2 执行包（精度增强）.md](../../TIL/Claude%20Code%202.0：Phase%202%20执行包（精度增强）.md)；协议文档 [../../TIL/Claude Code 2.0：Phase 3 执行包（灰度准备）.md](../../TIL/Claude%20Code%202.0：Phase%203%20执行包（灰度准备）.md)。
+- 相关文件：同级 [../core/CLAUDE.md](../core/CLAUDE.md)；协议文档 [../TIL/Claude Code 2.0：Phase 2 执行包（精度增强）.md](../TIL/Claude%20Code%202.0：Phase%202%20执行包（精度增强）.md)；协议文档 [../TIL/Claude Code 2.0：Phase 3 执行包（灰度准备）.md](../TIL/Claude%20Code%202.0：Phase%203%20执行包（灰度准备）.md)。
 - 调用链路：`npm run <phase command>` -> `scripts/*.mjs` -> `core/*.mjs` -> `artifacts/p*/` 报告 -> 阶段门禁。
 
 ## 成员清单

@@ -1,18 +1,18 @@
 <!--
-- [INPUT]: 依赖 /claude-code-2.0/CLAUDE.md 的模块边界与 Phase 2/3 执行包契约
+- [INPUT]: 依赖 /CLAUDE.md 的模块边界与 Phase 2/3 执行包契约
 - [OUTPUT]: 提供 core 子模块的职责分层、调用链路与成员清单
-- [POS]: claude-code-2.0 的执行内核模块（Router/Architect/Coder/QA/Orchestrator/Memory/Conversation）
+- [POS]: 项目根目录下的执行内核模块（Router/Architect/Coder/QA/Orchestrator/Memory/Conversation）
 - [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 
-# claude-code-2.0/core/
+# /core/
 
-> L2 | 父级: /claude-code-2.0/CLAUDE.md
+> L2 | 父级: /CLAUDE.md
 
 - 主要功能：实现 Phase 1-3 的执行内核，覆盖意图路由、LLM 结构化、审批门禁、代码改写、QA 验证、自动修复重试、向量记忆与多轮会话。
 - 核心文件：`router.mjs`（请求路由）-> `architect.mjs`（计划生成）-> `orchestrator.mjs`（总编排+自动修复）-> `coder.mjs`/`qa.mjs`（执行与验证）-> `rollback-store.mjs`（事务回滚）-> `conversation-gateway.mjs`（会话状态）。
 - 实现原理：Orchestrator 顺序驱动 Router/Architect/Coder/QA，审批门禁在 Coder 前强制阻断；LLM 输出先经 `llm-adapter` 校验；QA 失败可触发 `max_retry` 自动修复；记忆检索按 `k=2` 默认与低置信扩检；会话状态落盘支持回放。
-- 相关文件：上游 [../scripts/phase1-run-request.mjs](../scripts/phase1-run-request.mjs)；上游 [../scripts/phase2-autofix-test.mjs](../scripts/phase2-autofix-test.mjs)；上游 [../scripts/phase3-dialogue-session-test.mjs](../scripts/phase3-dialogue-session-test.mjs)；协议文档 [../../TIL/Claude Code 2.0：Phase 3 执行包（灰度准备）.md](../../TIL/Claude%20Code%202.0：Phase%203%20执行包（灰度准备）.md)。
+- 相关文件：上游 [../scripts/phase1-run-request.mjs](../scripts/phase1-run-request.mjs)；上游 [../scripts/phase2-autofix-test.mjs](../scripts/phase2-autofix-test.mjs)；上游 [../scripts/phase3-dialogue-session-test.mjs](../scripts/phase3-dialogue-session-test.mjs)；协议文档 [../TIL/Claude Code 2.0：Phase 3 执行包（灰度准备）.md](../TIL/Claude%20Code%202.0：Phase%203%20执行包（灰度准备）.md)。
 - 调用链路：`scripts/*`/`bin/cc2.mjs` -> `orchestrator.mjs` + `conversation-gateway.mjs` -> `router/architect/llm-adapter/coder/qa/rollback-store/memory-store` -> `artifacts/p1|p2|p3/*`。
 
 ## 成员清单
