@@ -1,5 +1,7 @@
 # cc2
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 cc2 是一个面向代码任务的执行编排系统：把「用户请求」转成「可审计、可回滚、可验证」的工程化闭环。
 
 ## 产品定位
